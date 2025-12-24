@@ -1,0 +1,240 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Great+Vibes&display=swap');
+
+body {
+  background: linear-gradient(180deg, #0c0017, #000000);
+  color: #fff;
+  overflow-x: hidden;
+  font-family: 'Playfair Display', serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 36px;
+  text-align: center;
+  color: #dff5ea;
+  margin-bottom: 40px;
+  text-shadow: 0 0 15px rgba(255,255,255,0.3);
+  animation: latido 3s ease-in-out infinite;
+}
+.bloque p {
+  font-size: 18px;
+  text-align: center;
+  line-height: 1.7;
+  color: #f0fff9;
+  position: relative;
+  animation: aparecerSuave 2s ease forwards;
+}
+.bloque p::after {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 2px;
+  background: rgba(255,255,255,0.5);
+  margin: 10px auto 0;
+  border-radius: 10px;
+  animation: linea 2s ease;
+}
+.frase-final {
+  font-size: 20px;
+  font-style: italic;
+  color: #ffd6e7;
+}
+
+.frase-final span {
+  display: block;
+  margin-top: 10px;
+  font-family: 'Playfair Display', serif;
+  color: #ffb7d5;
+}
+
+
+
+.music-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 30px;
+  animation: aparecer 2s ease;
+}
+
+#music-btn {
+  padding: 15px 25px;
+  background: linear-gradient(135deg, #ff69b4, #ff1493);
+  border: none;
+  border-radius: 30px;
+  color: white;
+  font-size: 16px;
+  box-shadow: 0 0 20px rgba(255,105,180,0.6);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  font-family: 'Playfair Display', serif;
+  letter-spacing: 1px;
+  animation: brillo 2.5s ease-in-out infinite;
+}
+
+#music-btn:active {
+  transform: scale(0.95);
+  box-shadow: 0 0 10px rgba(255,105,180,0.8);
+}
+
+
+
+/* Estrellas */
+#stars {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+}
+
+/* Contenedor */
+.contenedor {
+  padding: 80px 20px 40px;
+  max-width: 700px;
+  margin: auto;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 40px;
+  color: #ffb6c1;
+  animation: aparecer 2s ease;
+}
+
+/* Bloques */
+.bloque {
+  margin-bottom: 50px;
+  animation: fadeUp 2s ease;
+}
+
+.bloque p {
+  font-size: 18px;
+  text-align: center;
+  margin-bottom: 15px;
+  line-height: 1.5;
+}
+
+.media {
+  width: 100%;
+  min-height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 15px;
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+}
+/* Imágenes */
+.media img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  display: block;
+  margin: auto;
+  border-radius: 12px;
+  object-fit: contain;
+}
+
+/* Videos */
+.media video {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  display: block;
+  margin: auto;
+  border-radius: 12px;
+  object-fit: contain;
+}
+
+/* Frase final */
+.frase-final span {
+  font-style: italic;
+  color: #ff69b4;
+}
+
+/* Cierre */
+.cierre {
+  text-align: center;
+  font-size: 16px;
+  opacity: 0.8;
+}
+
+/* Animaciones */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes aparecer {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .bloque p {
+    font-size: 16px;
+  }
+}
+@media (max-width: 480px) {
+  h1 {
+    font-size: 22px;
+  }
+
+  .bloque p {
+    font-size: 15px;
+    padding: 0 10px;
+  }
+
+  .media {
+    min-height: 150px;
+  }
+
+  #music-btn {
+    font-size: 15px;
+    padding: 14px 22px;
+  }
+}
+@keyframes latido {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+@keyframes aparecerSuave {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes linea {
+  from { width: 0; opacity: 0; }
+  to { width: 40px; opacity: 1; }
+}
+
+@keyframes brillo {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(255,182,193,0.4);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(255,182,193,0.8);
+  }
+}
+@media (max-width: 480px) {
+  .media {
+    min-height: 160px;
+    padding: 10px;
+  }
+}
